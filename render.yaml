@@ -1,0 +1,27 @@
+services:
+- type: web
+  name: rest-express
+  env: node
+  plan: free
+  buildCommand: npm run build
+  startCommand: npm start
+  envVars:
+    - key: PORT
+      value: 5000
+    - key: NODE_ENV
+      value: production
+    - key: DATABASE_URL
+      fromDatabase:
+        name: rest-express-db
+        property: connectionString
+    - key: SESSION_SECRET
+      value: your-session-secret
+  autoDeploy: true
+
+- type: pserv
+  name: rest-express-db
+  env: docker
+  plan: free
+  disk:
+    name: data
+    mountPath: /var/lib/postgresql/data

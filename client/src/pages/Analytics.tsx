@@ -75,56 +75,60 @@ export default function Analytics() {
 
       <div className="p-4 space-y-6">
         <Tabs defaultValue="overview" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="overview" className="flex items-center gap-2">
-              <Activity className="h-4 w-4" />
-              Overview
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1">
+            <TabsTrigger value="overview" className="flex items-center gap-1 text-xs sm:text-sm px-2 py-2">
+              <Activity className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden xs:inline">Overview</span>
+              <span className="xs:hidden">Stats</span>
             </TabsTrigger>
-            <TabsTrigger value="heatmap" className="flex items-center gap-2">
-              <MapPin className="h-4 w-4" />
-              Heat Map
+            <TabsTrigger value="heatmap" className="flex items-center gap-1 text-xs sm:text-sm px-2 py-2">
+              <MapPin className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden xs:inline">Heat Map</span>
+              <span className="xs:hidden">Map</span>
             </TabsTrigger>
-            <TabsTrigger value="activity" className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4" />
-              Activity
+            <TabsTrigger value="activity" className="flex items-center gap-1 text-xs sm:text-sm px-2 py-2">
+              <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden xs:inline">Activity</span>
+              <span className="xs:hidden">Trends</span>
             </TabsTrigger>
-            <TabsTrigger value="insights" className="flex items-center gap-2">
-              <Heart className="h-4 w-4" />
-              Insights
+            <TabsTrigger value="insights" className="flex items-center gap-1 text-xs sm:text-sm px-2 py-2">
+              <Heart className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden xs:inline">Insights</span>
+              <span className="xs:hidden">Tips</span>
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-4">
             {/* Quick Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <Card>
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-blue-600">{stats?.matchCount || 0}</div>
-                  <div className="text-sm text-muted-foreground flex items-center justify-center gap-1">
+                <CardContent className="p-3 sm:p-4 text-center">
+                  <div className="text-xl sm:text-2xl font-bold text-blue-600">{stats?.matchCount || 0}</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground flex items-center justify-center gap-1">
                     <Heart className="h-3 w-3" />
                     Matches
                   </div>
                 </CardContent>
               </Card>
               <Card>
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-green-600">{stats?.videoViews || 0}</div>
-                  <div className="text-sm text-muted-foreground flex items-center justify-center gap-1">
+                <CardContent className="p-3 sm:p-4 text-center">
+                  <div className="text-xl sm:text-2xl font-bold text-green-600">{stats?.videoViews || 0}</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground flex items-center justify-center gap-1">
                     <Users className="h-3 w-3" />
                     Profile Views
                   </div>
                 </CardContent>
               </Card>
               <Card>
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-purple-600">{stats?.superLikes || 0}</div>
-                  <div className="text-sm text-muted-foreground">Super Likes</div>
+                <CardContent className="p-3 sm:p-4 text-center">
+                  <div className="text-xl sm:text-2xl font-bold text-purple-600">{stats?.superLikes || 0}</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">Super Likes</div>
                 </CardContent>
               </Card>
               <Card>
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-orange-600">{stats?.unreadMessages || 0}</div>
-                  <div className="text-sm text-muted-foreground flex items-center justify-center gap-1">
+                <CardContent className="p-3 sm:p-4 text-center">
+                  <div className="text-xl sm:text-2xl font-bold text-orange-600">{stats?.unreadMessages || 0}</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground flex items-center justify-center gap-1">
                     <MessageCircle className="h-3 w-3" />
                     New Messages
                   </div>
@@ -167,11 +171,11 @@ export default function Analytics() {
                 <CardTitle>User Distribution by City</CardTitle>
               </CardHeader>
               <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={mockChartData}>
+                <ResponsiveContainer width="100%" height={250}>
+                  <BarChart data={mockChartData} margin={{ top: 20, right: 10, left: 10, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis />
+                    <XAxis dataKey="name" fontSize={12} />
+                    <YAxis fontSize={12} />
                     <Tooltip />
                     <Bar dataKey="users" fill="#8884d8" name="Active Users" />
                     <Bar dataKey="matches" fill="#82ca9d" name="Match Rate %" />
@@ -216,11 +220,11 @@ export default function Analytics() {
                 <CardTitle>Weekly Activity Trends</CardTitle>
               </CardHeader>
               <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <LineChart data={activityData}>
+                <ResponsiveContainer width="100%" height={250}>
+                  <LineChart data={activityData} margin={{ top: 20, right: 10, left: 10, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="day" />
-                    <YAxis />
+                    <XAxis dataKey="day" fontSize={12} />
+                    <YAxis fontSize={12} />
                     <Tooltip />
                     <Line type="monotone" dataKey="swipes" stroke="#8884d8" name="Swipes" strokeWidth={2} />
                     <Line type="monotone" dataKey="matches" stroke="#82ca9d" name="Matches" strokeWidth={2} />
@@ -235,7 +239,7 @@ export default function Analytics() {
                   <CardTitle>Swipe Distribution</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ResponsiveContainer width="100%" height={200}>
+                  <ResponsiveContainer width="100%" height={180}>
                     <PieChart>
                       <Pie
                         data={[
@@ -245,12 +249,12 @@ export default function Analytics() {
                         ]}
                         cx="50%"
                         cy="50%"
-                        outerRadius={80}
+                        outerRadius={60}
                         fill="#8884d8"
                         dataKey="value"
-                        label
+                        label={false}
                       >
-                        {mockChartData.map((entry, index) => (
+                        {[65, 30, 5].map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>

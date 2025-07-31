@@ -18,7 +18,8 @@ export default function BottomNavigation() {
     retry: false,
   });
 
-  const navItems = [
+  // Primary navigation items (always visible)
+  const primaryNavItems = [
     {
       path: "/",
       icon: Home,
@@ -45,6 +46,10 @@ export default function BottomNavigation() {
       icon: User,
       label: "Profile",
     },
+  ];
+
+  // Secondary navigation items (in settings menu)
+  const secondaryNavItems = [
     {
       path: "/analytics",
       icon: BarChart,
@@ -57,11 +62,13 @@ export default function BottomNavigation() {
     },
   ];
 
+  const isSecondaryRoute = secondaryNavItems.some(item => item.path === location);
+
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2 z-40">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-2 py-2 z-40">
       <div className="max-w-md mx-auto">
-        <div className="flex justify-around">
-          {navItems.map((item) => {
+        <div className="flex justify-around items-center">
+          {primaryNavItems.map((item) => {
             const isActive = location === item.path;
             const Icon = item.icon;
             
@@ -70,7 +77,7 @@ export default function BottomNavigation() {
                 key={item.path}
                 onClick={() => navigate(item.path)}
                 className={cn(
-                  "flex flex-col items-center p-2 relative transition-colors",
+                  "flex flex-col items-center p-3 relative transition-colors min-w-[44px] min-h-[44px] justify-center",
                   isActive ? "text-coral" : "text-gray-400 hover:text-gray-600"
                 )}
               >
@@ -85,6 +92,28 @@ export default function BottomNavigation() {
               </button>
             );
           })}
+          
+          {/* More menu for secondary items */}
+          <div className="relative">
+            <button
+              onClick={() => {
+                if (isSecondaryRoute) {
+                  // If already on a secondary route, go to settings
+                  navigate('/settings');
+                } else {
+                  // Navigate to analytics as primary secondary option
+                  navigate('/analytics');
+                }
+              }}
+              className={cn(
+                "flex flex-col items-center p-3 relative transition-colors min-w-[44px] min-h-[44px] justify-center",
+                isSecondaryRoute ? "text-coral" : "text-gray-400 hover:text-gray-600"
+              )}
+            >
+              <Settings className="h-5 w-5 mb-1" />
+              <span className="text-xs font-medium">More</span>
+            </button>
+          </div>
         </div>
       </div>
     </nav>

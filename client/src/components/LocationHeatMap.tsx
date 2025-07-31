@@ -103,10 +103,10 @@ export default function LocationHeatMap({ onLocationSelect }: HeatMapProps) {
       <CardContent>
         <div className="space-y-4">
           {/* Heat Map Visualization */}
-          <div className="relative bg-gradient-to-b from-blue-50 to-green-50 dark:from-blue-950 dark:to-green-950 rounded-lg p-6 min-h-[400px]">
+          <div className="relative bg-gradient-to-b from-blue-50 to-green-50 dark:from-blue-950 dark:to-green-950 rounded-lg p-4 sm:p-6 min-h-[300px] sm:min-h-[400px]">
             {/* Thailand Map Background */}
             <div className="absolute inset-0 opacity-10 flex items-center justify-center">
-              <div className="text-6xl opacity-50">🇹🇭</div>
+              <div className="text-4xl sm:text-6xl opacity-50">🇹🇭</div>
             </div>
 
             {/* Location Points */}
@@ -132,14 +132,14 @@ export default function LocationHeatMap({ onLocationSelect }: HeatMapProps) {
               return (
                 <div
                   key={index}
-                  className={`absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-300 hover:scale-110 ${
-                    selectedLocation?.city === location.city ? 'z-20 scale-125' : 'z-10'
+                  className={`absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-300 touch-manipulation active:scale-95 sm:hover:scale-110 ${
+                    selectedLocation?.city === location.city ? 'z-20 scale-110 sm:scale-125' : 'z-10'
                   }`}
                   style={{
                     left: `${position.x}%`,
                     top: `${position.y}%`,
-                    width: `${size}px`,
-                    height: `${size}px`,
+                    width: `${Math.max(size, 24)}px`, // Minimum 24px for touch targets
+                    height: `${Math.max(size, 24)}px`,
                   }}
                   onClick={() => handleLocationClick(location)}
                 >
@@ -150,7 +150,7 @@ export default function LocationHeatMap({ onLocationSelect }: HeatMapProps) {
                       intensity === 'medium' ? 'bg-yellow-500' :
                       intensity === 'low' ? 'bg-green-500' :
                       'bg-blue-500'
-                    } ${selectedLocation?.city === location.city ? 'ring-4 ring-primary' : ''}`}
+                    } ${selectedLocation?.city === location.city ? 'ring-2 sm:ring-4 ring-primary' : ''}`}
                   >
                     {location.userCount}
                   </div>
@@ -163,26 +163,26 @@ export default function LocationHeatMap({ onLocationSelect }: HeatMapProps) {
           </div>
 
           {/* Legend */}
-          <div className="flex items-center justify-center gap-4 text-sm">
+          <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-center gap-2 sm:gap-4 text-xs sm:text-sm">
             <div className="flex items-center gap-1">
-              <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <span>Very High (80%+)</span>
+              <div className="w-3 h-3 rounded-full bg-red-500 flex-shrink-0"></div>
+              <span className="truncate">Very High (80%+)</span>
             </div>
             <div className="flex items-center gap-1">
-              <div className="w-3 h-3 rounded-full bg-orange-500"></div>
-              <span>High (60-80%)</span>
+              <div className="w-3 h-3 rounded-full bg-orange-500 flex-shrink-0"></div>
+              <span className="truncate">High (60-80%)</span>
             </div>
             <div className="flex items-center gap-1">
-              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <span>Medium (40-60%)</span>
+              <div className="w-3 h-3 rounded-full bg-yellow-500 flex-shrink-0"></div>
+              <span className="truncate">Medium (40-60%)</span>
             </div>
             <div className="flex items-center gap-1">
-              <div className="w-3 h-3 rounded-full bg-green-500"></div>
-              <span>Low (20-40%)</span>
+              <div className="w-3 h-3 rounded-full bg-green-500 flex-shrink-0"></div>
+              <span className="truncate">Low (20-40%)</span>
             </div>
-            <div className="flex items-center gap-1">
-              <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-              <span>Very Low (0-20%)</span>
+            <div className="flex items-center gap-1 col-span-2 sm:col-span-1 justify-center">
+              <div className="w-3 h-3 rounded-full bg-blue-500 flex-shrink-0"></div>
+              <span className="truncate">Very Low (0-20%)</span>
             </div>
           </div>
 
@@ -195,22 +195,22 @@ export default function LocationHeatMap({ onLocationSelect }: HeatMapProps) {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">{selectedLocation.userCount}</div>
-                    <div className="text-sm text-muted-foreground">Active Users</div>
+                    <div className="text-xl sm:text-2xl font-bold text-primary">{selectedLocation.userCount}</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Active Users</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600">{selectedLocation.matchRate}%</div>
-                    <div className="text-sm text-muted-foreground">Match Rate</div>
+                    <div className="text-xl sm:text-2xl font-bold text-green-600">{selectedLocation.matchRate}%</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Match Rate</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">{selectedLocation.avgAge}</div>
-                    <div className="text-sm text-muted-foreground">Avg Age</div>
+                    <div className="text-xl sm:text-2xl font-bold text-blue-600">{selectedLocation.avgAge}</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Avg Age</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-purple-600">{selectedLocation.topInterests.length}</div>
-                    <div className="text-sm text-muted-foreground">Top Interests</div>
+                    <div className="text-xl sm:text-2xl font-bold text-purple-600">{selectedLocation.topInterests.length}</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Top Interests</div>
                   </div>
                 </div>
                 
