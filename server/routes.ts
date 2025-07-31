@@ -262,6 +262,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Data seeding endpoint (development only)
+  app.post('/api/seed-data', async (req, res) => {
+    try {
+      if (process.env.NODE_ENV !== 'development') {
+        return res.status(403).json({ message: "Data seeding only available in development" });
+      }
+      
+      const { seedDatabase } = await import('./dataSeeder');
+      await seedDatabase();
+      
+      res.json({ 
+        success: true, 
+        message: "Database seeded successfully with authentic Thai dating profiles" 
+      });
+    } catch (error) {
+      console.error("Error seeding database:", error);
+      res.status(500).json({ message: "Failed to seed database" });
+    }
+  });
+
   // Serve uploaded files
   app.use('/uploads', express.static('uploads'));
 
