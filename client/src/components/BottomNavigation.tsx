@@ -1,4 +1,4 @@
-import { Home, Search, Video, MessageCircle, User, Settings } from "lucide-react";
+import { Home, Search, Video, MessageCircle, User, Settings, BarChart } from "lucide-react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,11 @@ export default function BottomNavigation() {
       path: "/profile",
       icon: User,
       label: "Profile",
+    },
+    {
+      path: "/analytics",
+      icon: BarChart,
+      label: "Analytics",
     },
     {
       path: "/settings",

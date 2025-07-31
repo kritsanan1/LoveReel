@@ -318,6 +318,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Location analytics for heat map
+  app.get('/api/analytics/locations', isAuthenticated, async (req: any, res) => {
+    try {
+      const locationData = await storage.getLocationAnalytics();
+      res.json(locationData);
+    } catch (error) {
+      console.error("Error fetching location analytics:", error);
+      res.status(500).json({ message: "Failed to fetch location analytics" });
+    }
+  });
+
   // Data seeding endpoint (development only)
   app.post('/api/seed-data', async (req, res) => {
     try {

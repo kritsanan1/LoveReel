@@ -240,4 +240,90 @@ export class DatabaseStorage implements IStorage {
     
     return result[0]?.count || 0;
   }
+
+  async getLocationAnalytics() {
+    // Get user counts by location
+    const locationStats = await this.db
+      .select({
+        location: users.location,
+        latitude: users.latitude,
+        longitude: users.longitude,
+        userCount: sql<number>`count(*)`,
+        avgAge: sql<number>`round(avg(${users.age}))`,
+        interests: sql<string[]>`array_agg(DISTINCT unnest(${users.interests}))`
+      })
+      .from(users)
+      .where(and(
+        isNotNull(users.location),
+        isNotNull(users.latitude),
+        isNotNull(users.longitude)
+      ))
+      .groupBy(users.location, users.latitude, users.longitude)
+      .orderBy(sql`count(*) DESC`);
+
+    // Calculate match rates for each location
+    const locationData = await Promise.all(
+      locationStats.map(async (stat) => {
+        // Extract city from location string
+        const city = stat.location?.split(',')[0]?.trim() || 'Unknown';
+        const province = stat.location?.split(',')[1]?.trim() || 'Thailand';
+
+        // Get users from this location
+        const locationUsers = await this.db
+          .select({ id: users.id })
+          .from(users)
+          .where(eq(users.location, stat.location));
+
+        const userIds = locationUsers.map(u => u.id);
+
+        if (userIds.length === 0) {
+          return {
+            city,
+            province,
+            latitude: stat.latitude!,
+            longitude: stat.longitude!,
+            userCount: stat.userCount,
+            matchRate: 0,
+            avgAge: stat.avgAge || 0,
+            topInterests: []
+          };
+        }
+
+        // Calculate match rate for this location
+        const totalSwipes = await this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(swipes)
+          .where(sql`${swipes.swiperId} IN (${sql.join(userIds.map(id => sql`${id}`), sql`, `)})`);
+
+        const totalMatches = await this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(matches)
+          .where(sql`${matches.user1Id} IN (${sql.join(userIds.map(id => sql`${id}`), sql`, `)}) OR ${matches.user2Id} IN (${sql.join(userIds.map(id => sql`${id}`), sql`, `)})`);
+
+        const matchRate = totalSwipes[0]?.count > 0 
+          ? Math.round((totalMatches[0]?.count || 0) / totalSwipes[0].count * 100)
+          : 0;
+
+        // Get top interests (clean up the array)
+        const topInterests = stat.interests
+          ? stat.interests
+              .filter(interest => interest && interest.length > 0)
+              .slice(0, 8)
+          : [];
+
+        return {
+          city,
+          province,
+          latitude: stat.latitude!,
+          longitude: stat.longitude!,
+          userCount: stat.userCount,
+          matchRate,
+          avgAge: stat.avgAge || 0,
+          topInterests
+        };
+      })
+    );
+
+    return locationData;
+  }
 }

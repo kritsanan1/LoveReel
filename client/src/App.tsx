@@ -12,6 +12,7 @@ import VideoProfiles from "@/pages/VideoProfiles";
 import Chat from "@/pages/Chat";
 import Profile from "@/pages/Profile";
 import Settings from "@/pages/Settings";
+import Analytics from "@/pages/Analytics";
 import BottomNavigation from "@/components/BottomNavigation";
 
 function Router() {
@@ -38,6 +39,7 @@ function Router() {
             <Route path="/chat" component={Chat} />
             <Route path="/profile" component={Profile} />
             <Route path="/settings" component={Settings} />
+            <Route path="/analytics" component={Analytics} />
           </>
         )}
         <Route component={NotFound} />
