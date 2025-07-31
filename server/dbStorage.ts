@@ -95,13 +95,12 @@ export class DatabaseStorage implements IStorage {
     const swipedIds = swipedUserIds.map(s => s.swipedId);
     
     if (swipedIds.length > 0) {
-      const placeholders = swipedIds.map(() => '?').join(', ');
       return await this.db
         .select()
         .from(users)
         .where(and(
           ne(users.id, userId),
-          sql.raw(`users.id NOT IN (${placeholders})`, ...swipedIds)
+          sql`users.id NOT IN (${sql.join(swipedIds.map(id => sql`${id}`), sql`, `)})`
         ))
         .limit(limit)
         .orderBy(sql`RANDOM()`);

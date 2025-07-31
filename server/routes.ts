@@ -65,12 +65,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const limit = parseInt(req.query.limit as string) || 10;
+      const mode = req.query.mode as string || 'smart'; // 'smart', 'nearby', 'trending'
       
-      const users = await storage.getUsersForDiscovery(userId, limit);
-      res.json(users);
+      if (mode === 'smart') {
+        const { RecommendationEngine } = await import('./recommendationEngine');
+        const engine = new RecommendationEngine(storage as any);
+        const recommendations = await engine.getSmartRecommendations(userId, limit);
+        res.json(recommendations);
+      } else if (mode === 'trending') {
+        const { RecommendationEngine } = await import('./recommendationEngine');
+        const engine = new RecommendationEngine(storage as any);
+        const trending = await engine.getTrendingUsers(userId, limit);
+        res.json(trending);
+      } else {
+        // Default discovery
+        const users = await storage.getUsersForDiscovery(userId, limit);
+        res.json(users);
+      }
     } catch (error) {
       console.error("Error fetching discovery users:", error);
       res.status(500).json({ message: "Failed to fetch discovery users" });
+    }
+  });
+
+  // Location-based discovery
+  app.post('/api/discovery/nearby', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { latitude, longitude, maxDistance = 50, limit = 10 } = req.body;
+      
+      if (!latitude || !longitude) {
+        return res.status(400).json({ message: "Location coordinates required" });
+      }
+      
+      const { LocationService } = await import('./locationService');
+      const locationService = new LocationService(storage as any);
+      const nearbyUsers = await locationService.getUsersWithinDistance(
+        userId, latitude, longitude, maxDistance, limit
+      );
+      
+      res.json(nearbyUsers);
+    } catch (error) {
+      console.error("Error fetching nearby users:", error);
+      res.status(500).json({ message: "Failed to fetch nearby users" });
     }
   });
 
@@ -259,6 +296,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching stats:", error);
       res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  // Enhanced analytics
+  app.get('/api/analytics/engagement', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { AnalyticsService } = await import('./analyticsService');
+      const analytics = new AnalyticsService(storage as any);
+      const engagement = await analytics.getUserEngagementStats(userId);
+      
+      if (!engagement) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      res.json(engagement);
+    } catch (error) {
+      console.error("Error fetching engagement analytics:", error);
+      res.status(500).json({ message: "Failed to fetch analytics" });
     }
   });
 
