@@ -15,8 +15,15 @@ export default function Discover() {
   const queryClient = useQueryClient();
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const [discoveryMode, setDiscoveryMode] = useState<'smart' | 'nearby' | 'trending'>('smart');
+  
   const { data: discoveryUsers, isLoading: usersLoading, error } = useQuery<User[]>({
-    queryKey: ["/api/discovery"],
+    queryKey: ["/api/discovery", discoveryMode],
+    queryFn: async () => {
+      const response = await fetch(`/api/discovery?mode=${discoveryMode}&limit=10`);
+      if (!response.ok) throw new Error('Failed to fetch users');
+      return response.json();
+    },
     retry: false,
   });
 
@@ -40,7 +47,7 @@ export default function Discover() {
       
       // Refetch discovery users when we're running low
       if (discoveryUsers && currentIndex >= discoveryUsers.length - 2) {
-        queryClient.invalidateQueries({ queryKey: ["/api/discovery"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/discovery", discoveryMode] });
       }
     },
     onError: (error) => {
@@ -126,7 +133,7 @@ export default function Discover() {
           <Button 
             onClick={() => {
               setCurrentIndex(0);
-              queryClient.invalidateQueries({ queryKey: ["/api/discovery"] });
+              queryClient.invalidateQueries({ queryKey: ["/api/discovery", discoveryMode] });
             }}
             className="bg-gradient-primary hover:opacity-90 text-white"
           >

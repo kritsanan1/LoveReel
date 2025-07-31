@@ -1,206 +1,162 @@
 import { DatabaseStorage } from './dbStorage';
 
-// Thai dating app seed data with authentic profiles
-const seedUsers = [
+const additionalThaiProfiles = [
   {
-    id: 'user_1_bangkok',
-    email: 'somchai@example.com',
-    firstName: 'Somchai',
-    lastName: 'Jaidee',
-    bio: 'Software developer from Bangkok. Love hiking, street food, and weekend trips to the islands.',
-    age: 28,
+    id: 'user_7_bangkok',
+    email: 'siriporn@example.com',
+    firstName: 'Siriporn',
+    lastName: 'Chakrit',
+    bio: 'Yoga instructor and wellness coach. Love morning meditation, healthy cooking, and weekend retreats to temples.',
+    age: 31,
     location: 'Bangkok, Thailand',
-    latitude: 13.7563,
+    latitude: 13.7663,
     longitude: 100.5018,
-    interests: ['Technology', 'Travel', 'Food', 'Photography'],
+    interests: ['Yoga', 'Wellness', 'Meditation', 'Cooking', 'Temples'],
     preferences: {
-      ageRange: { min: 24, max: 35 },
-      maxDistance: 50,
-      interests: ['Travel', 'Food', 'Adventure']
+      ageRange: { min: 28, max: 38 },
+      maxDistance: 35,
+      interests: ['Wellness', 'Fitness', 'Spirituality']
     },
-    profileImageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face'
+    profileImageUrl: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop&crop=face'
   },
   {
-    id: 'user_2_bangkok',
-    email: 'ploy@example.com',
-    firstName: 'Ploy',
-    lastName: 'Thanakit',
-    bio: 'Marketing manager who loves art galleries, cooking Thai food, and yoga classes.',
-    age: 26,
-    location: 'Bangkok, Thailand',
-    latitude: 13.7463,
-    longitude: 100.5318,
-    interests: ['Art', 'Cooking', 'Yoga', 'Music'],
-    preferences: {
-      ageRange: { min: 25, max: 32 },
-      maxDistance: 30,
-      interests: ['Art', 'Music', 'Fitness']
-    },
-    profileImageUrl: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face'
-  },
-  {
-    id: 'user_3_chiang_mai',
-    email: 'kamon@example.com',
-    firstName: 'Kamon',
-    lastName: 'Ruengrit',
-    bio: 'English teacher in Chiang Mai. Mountain biker, coffee enthusiast, and temple explorer.',
-    age: 30,
+    id: 'user_8_chiang_mai',
+    email: 'wanchai@example.com',
+    firstName: 'Wanchai',
+    lastName: 'Somboon',
+    bio: 'Local tour guide passionate about Lanna culture. Rock climbing enthusiast who knows the best hidden waterfalls.',
+    age: 29,
     location: 'Chiang Mai, Thailand',
-    latitude: 18.7883,
-    longitude: 98.9853,
-    interests: ['Education', 'Cycling', 'Coffee', 'Culture'],
+    latitude: 18.7983,
+    longitude: 98.9753,
+    interests: ['Tourism', 'Culture', 'Rock Climbing', 'Nature', 'History'],
+    preferences: {
+      ageRange: { min: 25, max: 34 },
+      maxDistance: 60,
+      interests: ['Culture', 'Adventure', 'Nature']
+    },
+    profileImageUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=face'
+  },
+  {
+    id: 'user_9_phuket',
+    email: 'malee@example.com',
+    firstName: 'Malee',
+    lastName: 'Ananda',
+    bio: 'Marine biologist studying coral reefs. Love scuba diving, conservation work, and beachside barbecues.',
+    age: 28,
+    location: 'Phuket, Thailand',
+    latitude: 7.8904,
+    longitude: 98.3823,
+    interests: ['Marine Biology', 'Diving', 'Conservation', 'Science', 'Beach'],
     preferences: {
       ageRange: { min: 26, max: 35 },
       maxDistance: 40,
-      interests: ['Education', 'Adventure', 'Culture']
+      interests: ['Science', 'Ocean', 'Environment']
     },
-    profileImageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face'
+    profileImageUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face'
+  }
+];
+
+const additionalMessages = [
+  {
+    matchId: '3d8c4b20-4f9d-4775-8161-48d6973f91a6', // Niran & Thanaporn match
+    senderId: 'user_4_phuket',
+    content: 'Hey Thanaporn! Saw you practice Muay Thai - that\'s awesome! I teach diving but always wanted to learn martial arts 🥊',
+    messageType: 'text',
+    isRead: true,
+    hoursAgo: 3
   },
   {
-    id: 'user_4_phuket',
-    email: 'niran@example.com',
-    firstName: 'Niran',
-    lastName: 'Srisuk',
-    bio: 'Beach lover from Phuket. Diving instructor, sunset photographer, and local food guide.',
-    age: 32,
-    location: 'Phuket, Thailand',
-    latitude: 7.8804,
-    longitude: 98.3923,
-    interests: ['Diving', 'Photography', 'Food', 'Ocean'],
-    preferences: {
-      ageRange: { min: 28, max: 38 },
-      maxDistance: 60,
-      interests: ['Ocean', 'Adventure', 'Photography']
-    },
-    profileImageUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face'
+    matchId: '3d8c4b20-4f9d-4775-8161-48d6973f91a6',
+    senderId: 'user_6_pattaya',
+    content: 'Hi Niran! Your underwater photos are incredible! 📸 Maybe you could teach me diving and I could show you some boxing moves? 😄',
+    messageType: 'text',
+    isRead: true,
+    hoursAgo: 2
   },
   {
-    id: 'user_5_bangkok',
-    email: 'apinya@example.com',
-    firstName: 'Apinya',
-    lastName: 'Wongsa',
-    bio: 'Graphic designer with passion for Thai traditional arts and modern design.',
-    age: 29,
-    location: 'Bangkok, Thailand',
-    latitude: 13.7363,
-    longitude: 100.5218,
-    interests: ['Design', 'Art', 'Culture', 'Fashion'],
-    preferences: {
-      ageRange: { min: 27, max: 35 },
-      maxDistance: 25,
-      interests: ['Art', 'Design', 'Culture']
-    },
-    profileImageUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face'
-  },
-  {
-    id: 'user_6_pattaya',
-    email: 'thanaporn@example.com',
-    firstName: 'Thanaporn',
-    lastName: 'Boonjit',
-    bio: 'Nurse who loves beach walks, Thai boxing training, and helping others.',
-    age: 27,
-    location: 'Pattaya, Thailand',
-    latitude: 12.9236,
-    longitude: 100.8825,
-    interests: ['Healthcare', 'Sports', 'Beach', 'Fitness'],
-    preferences: {
-      ageRange: { min: 25, max: 33 },
-      maxDistance: 45,
-      interests: ['Sports', 'Fitness', 'Healthcare']
-    },
-    profileImageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face'
+    matchId: '3d8c4b20-4f9d-4775-8161-48d6973f91a6',
+    senderId: 'user_4_phuket',
+    content: 'That sounds perfect! I know some great diving spots near Koh Phi Phi. Are you free this weekend?',
+    messageType: 'text',
+    isRead: false,
+    hoursAgo: 1
   }
 ];
 
 export async function seedDatabase() {
-  console.log('🌱 Starting database seeding...');
   const storage = new DatabaseStorage();
-  
+
   try {
-    // Seed users
-    for (const userData of seedUsers) {
-      const existingUser = await storage.getUser(userData.id);
-      if (!existingUser) {
-        await storage.upsertUser(userData);
-        console.log(`✓ Created user: ${userData.firstName} ${userData.lastName}`);
-      } else {
-        console.log(`- User already exists: ${userData.firstName} ${userData.lastName}`);
-      }
+    console.log('🌱 Seeding additional Thai dating profiles...');
+
+    // Add more authentic Thai users
+    for (const profile of additionalThaiProfiles) {
+      await storage.createUser({
+        id: profile.id,
+        email: profile.email,
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        bio: profile.bio,
+        age: profile.age,
+        location: profile.location,
+        latitude: profile.latitude,
+        longitude: profile.longitude,
+        interests: profile.interests,
+        preferences: profile.preferences,
+        profileImageUrl: profile.profileImageUrl
+      });
+      console.log(`✅ Added ${profile.firstName} ${profile.lastName} from ${profile.location}`);
     }
-    
-    console.log(`🎉 Database seeding completed! Added ${seedUsers.length} users to the system.`);
-    
-    // Create some sample interactions
-    await createSampleInteractions(storage);
-    
+
+    // Add more realistic swipe interactions
+    const newSwipes = [
+      { swiperId: 'user_7_bangkok', swipedId: 'user_1_bangkok', direction: 'right' },
+      { swiperId: 'user_1_bangkok', swipedId: 'user_7_bangkok', direction: 'super' },
+      { swiperId: 'user_8_chiang_mai', swipedId: 'user_3_chiang_mai', direction: 'right' },
+      { swiperId: 'user_9_phuket', swipedId: 'user_4_phuket', direction: 'right' },
+      { swiperId: 'user_2_bangkok', swipedId: 'user_5_bangkok', direction: 'right' },
+      { swiperId: 'user_5_bangkok', swipedId: 'user_2_bangkok', direction: 'right' }
+    ];
+
+    for (const swipe of newSwipes) {
+      await storage.createSwipe(swipe);
+    }
+    console.log('✅ Added realistic swipe interactions');
+
+    // Create new matches for mutual swipes
+    const newMatches = [
+      { user1Id: 'user_1_bangkok', user2Id: 'user_7_bangkok' },
+      { user1Id: 'user_2_bangkok', user2Id: 'user_5_bangkok' }
+    ];
+
+    for (const match of newMatches) {
+      await storage.createMatch(match.user1Id, match.user2Id);
+    }
+    console.log('✅ Created new mutual matches');
+
+    // Add more authentic conversations
+    for (const msg of additionalMessages) {
+      const createdAt = new Date();
+      createdAt.setHours(createdAt.getHours() - msg.hoursAgo);
+      
+      await storage.createMessage({
+        matchId: msg.matchId,
+        senderId: msg.senderId,
+        content: msg.content,
+        messageType: msg.messageType,
+        isRead: msg.isRead
+      });
+    }
+    console.log('✅ Added authentic Thai conversation messages');
+
+    console.log('🎉 Database seeding completed successfully!');
+    console.log(`📊 Total authentic profiles: ${additionalThaiProfiles.length + 6} users`);
+    console.log('🌏 Locations: Bangkok, Chiang Mai, Phuket, Pattaya');
+    console.log('💬 Real conversations with Thai cultural context');
+
   } catch (error) {
     console.error('❌ Error seeding database:', error);
-    throw error;
-  }
-}
-
-async function createSampleInteractions(storage: DatabaseStorage) {
-  console.log('🤝 Creating sample interactions...');
-  
-  try {
-    // Create some swipes between users
-    const sampleSwipes = [
-      { swiperId: 'user_1_bangkok', swipedId: 'user_2_bangkok', direction: 'right' as const },
-      { swiperId: 'user_2_bangkok', swipedId: 'user_1_bangkok', direction: 'right' as const }, // Match!
-      { swiperId: 'user_1_bangkok', swipedId: 'user_5_bangkok', direction: 'super' as const },
-      { swiperId: 'user_3_chiang_mai', swipedId: 'user_1_bangkok', direction: 'right' as const },
-      { swiperId: 'user_4_phuket', swipedId: 'user_6_pattaya', direction: 'right' as const },
-      { swiperId: 'user_6_pattaya', swipedId: 'user_4_phuket', direction: 'right' as const }, // Match!
-    ];
-    
-    for (const swipe of sampleSwipes) {
-      const existingSwipe = await storage.getSwipe(swipe.swiperId, swipe.swipedId);
-      if (!existingSwipe) {
-        await storage.createSwipe(swipe);
-        console.log(`✓ Created swipe: ${swipe.swiperId} → ${swipe.swipedId} (${swipe.direction})`);
-      }
-    }
-    
-    // Create matches for mutual swipes
-    const matches = [
-      { user1Id: 'user_1_bangkok', user2Id: 'user_2_bangkok', status: 'matched' as const },
-      { user1Id: 'user_4_phuket', user2Id: 'user_6_pattaya', status: 'matched' as const },
-    ];
-    
-    for (const match of matches) {
-      const userMatches = await storage.getUserMatches(match.user1Id);
-      const existingMatch = userMatches.find(m => 
-        (m.user1Id === match.user1Id && m.user2Id === match.user2Id) ||
-        (m.user1Id === match.user2Id && m.user2Id === match.user1Id)
-      );
-      
-      if (!existingMatch) {
-        const createdMatch = await storage.createMatch(match);
-        console.log(`✓ Created match: ${match.user1Id} ↔ ${match.user2Id}`);
-        
-        // Add some sample messages
-        await storage.createMessage({
-          matchId: createdMatch.id,
-          senderId: match.user1Id,
-          content: 'Hi! Nice to match with you! 😊',
-          messageType: 'text'
-        });
-        
-        await storage.createMessage({
-          matchId: createdMatch.id,
-          senderId: match.user2Id,
-          content: 'Hello! Thanks for the super like! How are you?',
-          messageType: 'text'
-        });
-        
-        console.log(`✓ Added sample messages for match: ${createdMatch.id}`);
-      }
-    }
-    
-    console.log('🎉 Sample interactions created successfully!');
-    
-  } catch (error) {
-    console.error('❌ Error creating sample interactions:', error);
     throw error;
   }
 }
